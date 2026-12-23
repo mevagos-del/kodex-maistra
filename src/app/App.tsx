@@ -25,6 +25,9 @@ const RulesPage = lazy(() => import('@/pages/RulesPage').then((module) => ({ def
 const RuleDetailPage = lazy(() => import('@/pages/RuleDetailPage').then((module) => ({ default: module.RuleDetailPage })));
 const BestiaryPage = lazy(() => import('@/pages/BestiaryPage').then((module) => ({ default: module.BestiaryPage })));
 const BestiaryDetailPage = lazy(() => import('@/pages/BestiaryDetailPage').then((module) => ({ default: module.BestiaryDetailPage })));
+const CharacterBuilderPage = lazy(() => import('@/pages/CharacterBuilderPage').then((module) => ({ default: module.CharacterBuilderPage })));
+const MyCharactersPage = lazy(() => import('@/pages/MyCharactersPage').then((module) => ({ default: module.MyCharactersPage })));
+const CharacterSheetPage = lazy(() => import('@/pages/CharacterSheetPage').then((module) => ({ default: module.CharacterSheetPage })));
 
 function RouteFallback() {
   return <div className="archive-route-fallback"><LoadingIndicator label="Відкриваємо розділ…" /></div>;
@@ -54,6 +57,9 @@ export function App() {
         <Route path={appRoutes.ruleDetail} element={<Suspense fallback={<RouteFallback />}><RuleDetailPage /></Suspense>} />
         <Route path={appRoutes.bestiary} element={<Suspense fallback={<RouteFallback />}><BestiaryPage /></Suspense>} />
         <Route path={appRoutes.bestiaryDetail} element={<Suspense fallback={<RouteFallback />}><BestiaryDetailPage /></Suspense>} />
+        <Route path={appRoutes.characterBuilder} element={<Suspense fallback={<RouteFallback />}><CharacterBuilderPage /></Suspense>} />
+        <Route path={appRoutes.characters} element={<Suspense fallback={<RouteFallback />}><MyCharactersPage /></Suspense>} />
+        <Route path={appRoutes.characterSheet} element={<Suspense fallback={<RouteFallback />}><CharacterSheetPage /></Suspense>} />
         <Route
           path={appRoutes.admin}
           element={

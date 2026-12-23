@@ -1,0 +1,10 @@
+.ability-icon {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  vertical-align: middle;
+  color: var(--archive-gold, #efcb83);
+}
+.builder-preview-abilities .ability-icon,
+.bestiary-detail__abilities .ability-icon { margin-inline-end: .35em; }
+.character-abilities .ability-icon { display: block; margin: 0 auto 4px; }

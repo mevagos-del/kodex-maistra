@@ -1,0 +1,84 @@
+.skill-stage .builder-section-head h2 { font-size: clamp(26px,3.2cqi,44px); }
+.skill-stage .origin-art img:last-child { height: min(100%,66cqi); top: 0; object-position: top; mask-image: linear-gradient(black 76%,transparent); }
+.skill-ledger { width: min(56%,740px); color: #fff1db; font: 1.1rem/1.4 Georgia,serif; }
+.skill-stage.origin-stage { padding-block: 18px; }
+.skill-stage .builder-section-head { margin-bottom: 12px; }
+.skill-stage .builder-section-head h2 { margin-block: 5px; }
+.skill-group { border-bottom: 1px solid #927851; }
+.skill-group > summary {
+  display: flex; gap: 12px; align-items: center; min-height: 48px;
+  padding: 4px 8px; font-weight: bold; cursor: pointer; list-style: none;
+}
+.skill-group > summary::-webkit-details-marker { display: none; }
+.skill-group > summary::after {
+  content: ''; flex: none; width: 8px; height: 8px; margin: 0 6px;
+  border: solid #eac27a; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.skill-group[open] > summary::after { transform: rotate(225deg); }
+.skill-group > summary small { margin-left: auto; color: #efcb86; text-align: right; max-width: 42%; }
+.skill-group summary:hover { background: #c59d4814; }
+.skill-panel { padding: 4px 8px 10px; }
+.skill-panel .builder-field { min-width: 0; margin: 0; }
+.skill-panel select, .skill-panel input[type=search] {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px;
+  background: #141719; color: #fff3dc; border: 1px solid #857254; border-radius: 5px; padding: 8px;
+}
+.skill-panel .builder-check-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px;
+  max-height: 220px; overflow-y: auto; scrollbar-color: #997849 #111519;
+}
+.skill-panel .builder-check-grid label {
+  display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer;
+  padding-inline: 6px; border-bottom: 1px solid #cfb27a42; font-size: .96rem;
+}
+.skill-panel .builder-check-grid input { order: 1; flex: none; margin-left: auto; }
+.skill-panel .builder-check-grid svg { width: 19px; height: 19px; }
+.skill-panel input[type=checkbox] { width: 19px; height: 19px; accent-color: #efc374; }
+.weapon-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.weapon-picks button {
+  border: 1px solid #987b49; border-radius: 20px; padding: 4px 12px;
+  color: #f4daa0; background: #29241c; font: inherit; font-size: .92rem; min-height: 36px; cursor: pointer;
+}
+.skill-ledger :is(button,input,select):focus-visible { outline: 2px solid #efc374; outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill-group[open] > .skill-panel { animation: skill-enter 160ms ease-out; }
+  .skill-group > summary::after { transition: transform 160ms ease; }
+}
+@keyframes skill-enter { from { opacity: .5; transform: translateY(-3px); } }
+.skill-ledger p { font: .95rem/1.5 system-ui,sans-serif; color: #e4d7c4; }
+.skill-panel > label:not(.builder-field) {
+  display: grid; grid-template-columns: 26px minmax(0,1fr) 29% 3ch 22px;
+  align-items: center; gap: 12px; min-height: 44px; padding: 3px 8px;
+  border-bottom: 1px solid #cfb27a42; cursor: pointer;
+}
+.skill-ledger svg { width: 24px; height: 24px; color: #efc374; }
+.skill-ledger small { color: #e1d6c3; font-size: .94rem; }
+.skill-ledger b { font: 600 1rem system-ui,sans-serif; }
+.skill-panel > label:not(.builder-field) input { margin: 0; width: 20px; height: 20px; accent-color: #efc374; cursor: inherit; }
+.skill-ledger label:hover, .skill-ledger label:has(:checked) { background: #d7a74527; }
+.skill-ledger label:has(:disabled) { opacity: .65; cursor: default; }
+.skill-ledger label:has(:focus-visible), .skill-ledger summary:focus-visible { outline: 2px solid #efc374; }
+.skill-grants, .skill-grants span { display: flex; align-items: center; gap: 9px; }
+.skill-grants { margin: 8px 0; padding: 8px; flex-wrap: wrap; gap: 12px 20px; background: #212326e8; border-radius: 5px; }
+[data-choice="expertise"] .skill-panel > label:not(.builder-field) { grid-template-columns: 26px 1fr 32% 22px; }
+.skill-ledger { overflow-wrap: anywhere; }
+.skill-stage .origin-art::after { background: linear-gradient(90deg,#080c10 0%,#080c10eb 40%,#080c1099 59%,transparent 75%),linear-gradient(transparent 70%,#080c10); }
+@container origin (max-width: 940px) {
+  .skill-ledger { width: 100%; background: #090d11de; }
+  .skill-stage .origin-art img:last-child { height: 290px; mask-image: linear-gradient(black 45%,transparent 75%); }
+}
+@container origin (max-width: 600px) {
+  .skill-stage .builder-section-head h2 { font-size: clamp(21px,6cqi,28px); }
+  .skill-stage .origin-art img:last-child { height: auto; top: 16px; }
+  .skill-ledger { font-size: 1rem; }
+  .skill-group > summary { padding: 6px 2px; gap: 6px; font-size: .98rem; }
+  .skill-group > summary small { font-size: .86rem; }
+  .skill-panel { padding-inline: 2px; }
+  .skill-panel .builder-check-grid { grid-template-columns: 1fr; }
+  .weapon-picks button { min-height: 44px; }
+  [data-choice="expertise"] .skill-panel > label:not(.builder-field) { grid-template-columns: 24px minmax(0,1fr) 20px; }
+  .skill-panel > label:not(.builder-field) { grid-template-columns: 24px minmax(0,1fr) 3ch 20px; gap: 0 8px; padding: 7px 4px; }
+  .skill-panel > label:not(.builder-field) :is(svg,b,input) { grid-row: 1 / 3; }
+  .skill-ledger small { grid-area: 2 / 2; font-size: .85rem; }
+  .skill-panel > label:not(.builder-field) span { grid-area: 1 / 2; overflow-wrap: anywhere; }
+}

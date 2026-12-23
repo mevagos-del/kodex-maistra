@@ -19,7 +19,8 @@ const referenceItems: SidebarItem[] = [
 ];
 
 const toolItems: SidebarItem[] = [
-  { label: 'Персонажі', icon: '/icons/codex/39-icon-characters.png', disabled: true },
+  { label: 'Мої персонажі', icon: '/icons/codex/39-icon-characters.png', path: appRoutes.characters },
+  { label: 'Створити персонажа', icon: '/icons/codex/39-icon-characters.png', path: appRoutes.characterBuilder },
   { label: 'Сцени', icon: '/icons/codex/40-icon-scenes.png', disabled: true },
   { label: 'Кампанії', icon: '/icons/codex/41-icon-campaigns.png', disabled: true },
   { label: 'NPC', icon: '/icons/codex/42-icon-npc.png', disabled: true },

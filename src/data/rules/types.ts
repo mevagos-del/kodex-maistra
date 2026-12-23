@@ -162,6 +162,11 @@ export type OfficialItemEntry = OfficialCatalogBase & {
   stealthDisadvantage?: boolean;
   shield?: boolean;
   shieldBonus?: string;
+  armorBase?: number;
+  dexterityCap?: number | null;
+  shieldBonusValue?: number;
+  strengthMinimum?: number;
+  toolVariants?: readonly string[];
   toolType?: string;
   consumable?: boolean;
   contents?: string[];

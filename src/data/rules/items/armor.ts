@@ -2,6 +2,12 @@ import { SRD_52_SOURCE } from '../source';
 import type { OfficialItemEntry } from '../types';
 
 type ArmorSeed = [string,string,string,'легкі'|'середні'|'важкі'|'щит',string,string,string,string?,boolean?];
+const armorNumbers: Readonly<Record<string, { base?: number; dexCap?: number | null; shield?: number; strength?: number }>> = {
+ 'padded-armor':{base:11,dexCap:null},'leather-armor':{base:11,dexCap:null},'studded-leather-armor':{base:12,dexCap:null},
+ 'hide-armor':{base:12,dexCap:2},'chain-shirt':{base:13,dexCap:2},'scale-mail':{base:14,dexCap:2},'breastplate':{base:14,dexCap:2},'half-plate-armor':{base:15,dexCap:2},
+ 'ring-mail':{base:14,dexCap:0},'chain-mail':{base:16,dexCap:0,strength:13},'splint-armor':{base:17,dexCap:0,strength:15},'plate-armor':{base:18,dexCap:0,strength:15},
+ shield:{shield:2},
+};
 const seeds: ArmorSeed[] = [
  ['padded-armor','Стеганий обладунок','Padded Armor','легкі','11 + модифікатор Спритності','8 фунтів','5 зм',undefined,true],
  ['leather-armor','Шкіряний обладунок','Leather Armor','легкі','11 + модифікатор Спритності','10 фунтів','10 зм'],
@@ -23,4 +29,5 @@ export const armor: OfficialItemEntry[] = seeds.map(([slug,nameUk,nameOriginal,a
  category:'Обладунки',subcategory:armorCategory,rarity:'звичайний',magical:false,attunement:false,weight,cost,properties:[],armorCategory,
  armorClass,dexterityModifier:armorClass.includes('Спритності') ? (armorClass.includes('макс. 2') ? 'модифікатор Спритності, максимум +2' : 'повний модифікатор Спритності') : undefined,
  strengthRequirement,stealthDisadvantage,shield:armorCategory === 'щит',shieldBonus:armorCategory === 'щит' ? '+2' : undefined,
+ armorBase:armorNumbers[slug].base,dexterityCap:armorNumbers[slug].dexCap,shieldBonusValue:armorNumbers[slug].shield,strengthMinimum:armorNumbers[slug].strength,
 }));

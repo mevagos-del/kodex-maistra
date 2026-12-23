@@ -35,7 +35,9 @@ const other: ToolSeed[] = [
 const make = (seed: ToolSeed, toolType: string): OfficialItemEntry => {
  const [slug,nameUk,nameOriginal,ability,weight,cost,rule] = seed;
  return { entity:'item',slug,nameUk,nameOriginal,status:'official',source:SRD_52_SOURCE,itemType:'інструмент',category:'Інструменти',subcategory:toolType,
-  rarity:'звичайний',magical:false,attunement:false,weight,cost,toolType,properties:[{id:`${slug}-use`,nameUk:'Використання',sourceText:rule,scanLine:{Характеристика:ability}}] };
+  rarity:'звичайний',magical:false,attunement:false,weight,cost,toolType,properties:[{id:`${slug}-use`,nameUk:'Використання',sourceText:rule,scanLine:{Характеристика:ability}}],
+  ...(slug === 'gaming-set' ? { toolVariants: ['dice', 'dragonchess', 'playing-cards', 'three-dragon-ante'] } : {}),
+ };
 };
 
 export const tools: OfficialItemEntry[] = [...artisan.map((seed)=>make(seed,'ремісничі')), ...other.map((seed)=>make(seed,'спеціальні'))];

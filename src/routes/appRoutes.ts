@@ -16,6 +16,9 @@ export const appRoutes = {
   ruleDetail: '/rules/:slug',
   bestiary: '/bestiary',
   bestiaryDetail: '/bestiary/:slug',
+  characterBuilder: '/characters/new',
+  characters: '/characters',
+  characterSheet: '/characters/:id',
   admin: '/admin',
   login: '/login',
 } as const;
